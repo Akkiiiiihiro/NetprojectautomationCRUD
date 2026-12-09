@@ -1,0 +1,591 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetAdmin | Network Management</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #0f172a;
+            color: white;
+            padding: 30px 20px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 45px;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        .nav-title {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .nav-item {
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .nav-item.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 25px;
+        }
+
+        .topbar p {
+            color: #64748b;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        .admin {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,.04);
+        }
+
+        .section-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .router-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .router-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,.04);
+            border: 1px solid #e2e8f0;
+        }
+
+        .router-card h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .router-card p {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .status {
+            display: inline-block;
+            background: #dcfce7;
+            color: #15803d;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 8px rgba(0,0,0,.04);
+        }
+
+        .panel h2 {
+            font-size: 19px;
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: bold;
+            color: #475569;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px #dbeafe;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+            padding: 17px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 17px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+        }
+
+        .result {
+            margin-top: 20px;
+        }
+
+        .result h3 {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        pre {
+            background: #0f172a;
+            color: #86efac;
+            padding: 20px;
+            border-radius: 9px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 850px) {
+            .sidebar {
+                width: 190px;
+            }
+
+            .router-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .nav-title {
+                display: none;
+            }
+
+            .nav-item {
+                display: inline-block;
+                margin: 5px 3px;
+            }
+
+            .main {
+                padding: 18px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .router-grid,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            Net<span>Admin.</span>
+        </div>
+
+        <div class="nav-title">Main Menu</div>
+
+        <div class="nav-item active">
+            ◈ Dashboard
+        </div>
+
+        <div class="nav-item">
+            ▣ Router Management
+        </div>
+
+        <div class="nav-item">
+            ⚙ CRUD Operations
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <h1>Network Dashboard</h1>
+                <p>Manage and monitor your network routers.</p>
+            </div>
+
+            <div class="admin">
+                Administrator
+            </div>
+        </div>
+
+        <h2 class="section-title">Router Overview</h2>
+
+        <div class="router-grid">
+
+            {% for router in routers %}
+
+            <div class="router-card">
+
+                <h3>◉ {{ router }}</h3>
+
+                <p>Network Router</p>
+
+                <span class="status">● Configured</span>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <form method="POST">
+
+            <div class="panel">
+
+                <h2>Router Selection</h2>
+
+                <div class="field">
+
+                    <label>Select Router</label>
+
+                    <select name="router" required>
+
+                        <option value="">Choose Router</option>
+
+                        {% for router in routers %}
+
+                        <option value="{{ router }}"
+                            {% if selected_router == router %}selected{% endif %}>
+                            {{ router }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <h2>CRUD Operations</h2>
+
+                <div class="field">
+
+                    <label>Select Operation</label>
+
+                    <select name="action" id="action" onchange="updateForm()">
+
+                        <option value="read"
+                            {% if selected_action == 'read' %}selected{% endif %}>
+                            Read Router Information
+                        </option>
+
+                        <option value="create"
+                            {% if selected_action == 'create' %}selected{% endif %}>
+                            Create Loopback Interface
+                        </option>
+
+                        <option value="update"
+                            {% if selected_action == 'update' %}selected{% endif %}>
+                            Update Loopback Interface
+                        </option>
+
+                        <option value="delete"
+                            {% if selected_action == 'delete' %}selected{% endif %}>
+                            Delete Loopback Interface
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="panel" id="loopbackPanel">
+
+                <h2 id="formTitle">Loopback Configuration</h2>
+
+                <div class="form-grid">
+
+                    <div class="field">
+
+                        <label>Loopback Number</label>
+
+                        <input
+                            type="number"
+                            name="loopback_number"
+                            id="loopback_number"
+                            value="10"
+                            min="0"
+                        >
+
+                    </div>
+
+                    <div class="field" id="ipField">
+
+                        <label>IP Address</label>
+
+                        <input
+                            type="text"
+                            name="ip_address"
+                            value="10.10.10.1"
+                        >
+
+                    </div>
+
+                    <div class="field" id="maskField">
+
+                        <label>Subnet Mask</label>
+
+                        <input
+                            type="text"
+                            name="subnet_mask"
+                            value="255.255.255.255"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <button type="submit">
+                Execute Operation →
+            </button>
+
+        </form>
+
+        {% if success %}
+
+        <div class="success">
+            <strong>Success!</strong>
+            <p style="margin-top: 8px;">{{ success }}</p>
+        </div>
+
+        {% endif %}
+
+        {% if error %}
+
+        <div class="error">
+            <strong>Error!</strong>
+            <p style="margin-top: 8px;">{{ error }}</p>
+        </div>
+
+        {% endif %}
+
+        {% if results %}
+
+        <div class="panel">
+
+            <h2>Router Information: {{ selected_router }}</h2>
+
+            {% for command, output in results.items() %}
+
+            <div class="result">
+
+                <h3>{{ command }}</h3>
+
+                <pre>{{ output }}</pre>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% endif %}
+
+        <div class="footer">
+            NetAdmin Network Management System | Networking CRUD Project
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+function updateForm() {
+
+    const action = document.getElementById("action").value;
+
+    const panel = document.getElementById("loopbackPanel");
+    const title = document.getElementById("formTitle");
+
+    const ipField = document.getElementById("ipField");
+    const maskField = document.getElementById("maskField");
+
+    const loopbackNumber = document.getElementById("loopback_number");
+
+    if (action === "read") {
+
+        panel.style.display = "none";
+
+    } else {
+
+        panel.style.display = "block";
+
+        if (action === "create") {
+
+            title.textContent = "Create Loopback Interface";
+
+        } else if (action === "update") {
+
+            title.textContent = "Update Loopback Interface";
+
+        } else if (action === "delete") {
+
+            title.textContent = "Delete Loopback Interface";
+
+        }
+
+    }
+
+    if (action === "delete") {
+
+        ipField.style.display = "none";
+        maskField.style.display = "none";
+
+    } else if (action === "read") {
+
+        ipField.style.display = "none";
+        maskField.style.display = "none";
+
+    } else {
+
+        ipField.style.display = "flex";
+        maskField.style.display = "flex";
+
+    }
+
+}
+
+updateForm();
+
+</script>
+
+</body>
+</html>
